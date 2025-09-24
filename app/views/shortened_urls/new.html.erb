@@ -1,0 +1,23 @@
+<h1>Shorten your URL</h1>
+
+<% if @success %>
+  <div style="background: #d4edda; padding: 10px; margin: 10px 0;">
+    <strong>Success!</strong> Your shortened URL is: 
+    <%= link_to request.base_url + "/" + @shortened_url.short_code, 
+        request.base_url + "/" + @shortened_url.short_code %>
+  </div>
+<% end %>
+
+<% if @shortened_url && @shortened_url.errors.any? %>
+  <ul style="color: red;">
+    <% @shortened_url.errors.full_messages.each do |msg| %>
+      <li><%= msg %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with url: shortened_urls_path, local: true do |form| %>
+  <%= form.label :original_url, "Enter Long URL:" %>
+  <%= form.text_field :original_url %>
+  <%= form.submit "Shorten" %>
+<% end %>

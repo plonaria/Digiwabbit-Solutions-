@@ -1,0 +1,7 @@
+<h1>URL Shortened Successfully!</h1>
+<p><strong>Original URL:</strong> <%= @shortened_url.original_url %></p>
+<p><strong>Short URL:</strong> 
+  <%= link_to request.base_url + "/" + @shortened_url.short_code, 
+      request.base_url + "/" + @shortened_url.short_code %>
+</p>
+<%= link_to "Shorten Another URL", root_path %>
