@@ -44,4 +44,4 @@ end
 
 
 
-gem "rswag", "~> 2.16"
+gem "rswag", "~> 2.17"
